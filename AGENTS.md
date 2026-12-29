@@ -22,7 +22,7 @@ reproduced on a real VM.
 {
 	"vm": {
 		"name": "string",
-		"ostype": "Ubuntu_64 | Debian_64 | Fedora_64 | ...", 
+		"ostype": "Ubuntu_64 | Debian_64 | Fedora_64 | ...",
 		"ramMB": 2048,
 		"cpus": 2,
 		"vramMB": 32,
