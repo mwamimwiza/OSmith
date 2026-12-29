@@ -4,9 +4,9 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 
-# Install the dependencies from package.json (the repository has no lockfile).
-COPY package.json ./
-RUN npm install --no-audit --no-fund
+# Install dependencies from the lockfile. Lifecycle scripts are not needed for the web build.
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
 
 COPY . .
 RUN npm run build
