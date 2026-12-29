@@ -1,0 +1,8 @@
+services:
+  osmith:
+    build: .
+    image: osmith:latest
+    container_name: osmith
+    ports:
+      - "8080:80"
+    restart: unless-stopped
