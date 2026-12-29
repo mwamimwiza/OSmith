@@ -108,6 +108,28 @@ The image is a multi-stage build: Node builds the app, then nginx serves the sta
 `dist/` (configuration in `docker/nginx.conf`). The container is stateless and answers on port 80
 inside the container, so it also works behind any reverse proxy.
 
+## Run with Docker Compose
+
+The project includes a `docker-compose.yml` file. It builds the same image and publishes port 80
+of the container on port 8080 of the host:
+
+```bash
+docker compose up -d --build
+```
+
+Open <http://localhost:8080>. Other computers on the network use `http://<host-ip>:8080/`.
+
+Useful commands:
+
+```bash
+docker compose logs -f     # show the logs
+docker compose down        # stop and remove the container
+docker compose up -d --build   # rebuild after a code change
+```
+
+To use another host port, change the left side of the port line in `docker-compose.yml`, for
+example `"9000:80"`.
+
 ## Exports: what goes in them
 
 ### PDF report
@@ -188,6 +210,7 @@ the screenshots and starts again from the first step.
 
 ```
 ├── Dockerfile                 Multi-stage web image (Node build + nginx)
+├── docker-compose.yml         Docker Compose service for the same image
 ├── docker/nginx.conf          nginx configuration for the Docker image
 ├── serve.mjs                  Standalone static web server (Node.js only, no dependencies)
 ├── index.html
