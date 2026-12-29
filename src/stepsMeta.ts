@@ -102,7 +102,7 @@ const BACK: Partial<Record<StepId, StepId>> = {
   iso: 'display',
   network: 'iso',
   boot: 'network',
-  language: 'boot',
+  language: 'network',
   keyboard: 'language',
   region: 'keyboard',
   packages: 'region',
